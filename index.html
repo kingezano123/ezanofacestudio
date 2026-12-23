@@ -24,6 +24,7 @@ h1{font-size:clamp(2.2rem,6vw,3.9rem);line-height:1.06;letter-spacing:-.025em;ma
 .button small{font-weight:500;font-size:.84rem}
 .button:hover{background:#b8abff}
 .button.wait{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.button.wait:hover{border-color:var(--violet)}
 .button.wait small{color:var(--muted)}
 :focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 .shot{margin:48px 0 0;width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:18px}
@@ -57,7 +58,7 @@ footer{color:var(--muted);font-size:.92rem;padding:48px 0 56px}
 <p class="lead">Add a photo, click it, and your webcam picture becomes that face while you talk and move. It's free, and your video never leaves your computer.</p>
 <div class="get" id="download">
 <a class="button" href="https://github.com/kingezano123/ezanofacestudio/releases/latest/download/EzanoFaceStudio-Setup.exe">Download for Windows<small>Windows 10 and 11 · 99 MB</small></a>
-<span class="button wait">Mac version coming soon<small>Apple silicon, M1 or newer</small></span>
+<a class="button wait" href="https://github.com/kingezano123/ezanofacestudio/releases/latest/download/EzanoFaceStudio-Mac.dmg">Download for Mac (beta)<small>M1 or newer, macOS 14+ · 136 MB</small></a>
 </div>
 <figure><img class="shot" src="app.webp" width="1680" height="1023" alt="The app: live video on the left, and a grid of saved people on the right with one selected."><figcaption>Shown with drawn faces.</figcaption></figure>
 
@@ -65,19 +66,22 @@ footer{color:var(--muted);font-size:.92rem;padding:48px 0 56px}
 <ol class="steps">
 <li><b>Add photos</b><span>Drop in one clear, front-facing photo per person.</span></li>
 <li><b>Click a face</b><span>The swap starts right away and follows your movement and expressions.</span></li>
-<li><b>Go live</b><span>Pick “Face Studio Camera” in Discord, Zoom, OBS or any app that uses a webcam.</span></li>
+<li><b>Go live</b><span>On Windows, pick “Face Studio Camera” in Discord, Zoom or OBS. On a Mac, use the free app OBS, as explained below.</span></li>
 </ol></section>
 
 <section id="setup"><h2>Setting it up</h2>
 <div class="two plain">
 <div><h3>If Windows shows a blue warning</h3><p>The app isn't signed with a paid certificate yet, so Windows may say it doesn't recognize it. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>.</p></div>
 <div><h3>The first launch takes longer</h3><p>The app downloads its face models once, about 843 MB, from InsightFace, who made them. After that it works without internet.</p></div>
+<div><h3>Opening it on a Mac</h3><p>The app isn't signed with Apple, so macOS blocks it the first time. Drag it to Applications and try to open it once. If you downloaded it from this page, go to <b>System Settings</b>, <b>Privacy &amp; Security</b>, and choose <b>Open Anyway</b>.</p></div>
+<div><h3>Discord or Zoom on a Mac</h3><p>In the app, choose <b>Video window</b>. In OBS, add that window with <b>macOS Screen Capture</b> and choose <b>Start Virtual Camera</b>. Then pick the OBS camera in Discord or Zoom.</p></div>
+<div><h3>The Mac version is a beta</h3><p>It passed automatic checks, but nobody has tried it with a real Mac camera yet, so it may have problems or run slowly.</p></div>
 </div></section>
 
 <section><h2>What you need</h2>
 <dl>
-<dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
-<dt>Graphics card</dt><dd>Strongly recommended. Without one the video will be slow.</dd>
+<dt>System</dt><dd>Windows 10 or 11, 64-bit. For the Mac beta, an M1 or newer with macOS 14 or newer.</dd>
+<dt>Graphics card</dt><dd>Strongly recommended on Windows. Without one the video will be slow.</dd>
 <dt>Free space</dt><dd>About 2.5 GB</dd>
 <dt>Camera</dt><dd>Any webcam. 720p or better looks best.</dd>
 </dl></section>
