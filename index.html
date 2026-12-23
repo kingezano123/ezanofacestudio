@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ezano Face Studio: free live face swap for your webcam</title>
+<meta name="description" content="A free desktop app that swaps your face live on camera. Add a photo, click it, and use it in Discord, Zoom or OBS. Runs on your own computer.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b0c10;--panel:#13141a;--line:#262833;--text:#eceaf4;--muted:#a3a1b5;--violet:#a594ff;--lime:#d1f28e;--ink:#120f22}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",-apple-system,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--violet)}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+header{display:flex;align-items:center;gap:12px;padding:22px 0}
+header img{width:34px;height:34px}
+header strong{font-size:1.05rem}
+header a{margin-left:auto;color:var(--text);text-decoration:none;padding:8px 0}
+h1{font-size:clamp(2.2rem,6vw,3.9rem);line-height:1.06;letter-spacing:-.025em;margin:44px 0 18px;max-width:14ch;text-wrap:balance}
+.lead{font-size:1.18rem;color:var(--muted);max-width:56ch;margin:0 0 28px}
+.get{display:flex;flex-wrap:wrap;gap:12px}
+.button{display:inline-flex;flex-direction:column;justify-content:center;min-height:62px;padding:10px 24px;border-radius:14px;background:var(--violet);color:var(--ink);text-decoration:none;font-weight:650;line-height:1.3}
+.button small{font-weight:500;font-size:.84rem}
+.button:hover{background:#b8abff}
+.button.wait{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.button.wait small{color:var(--muted)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.shot{margin:48px 0 0;width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:18px}
+figcaption{color:var(--muted);font-size:.9rem;margin-top:10px}
+figure{margin:0}
+section{padding:72px 0 0}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.015em;line-height:1.2;margin:0 0 24px}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.steps li{counter-increment:s;border-top:2px solid var(--violet);padding-top:16px}
+.steps b{display:block;font-size:1.1rem;margin-bottom:4px}
+.steps b::before{content:counter(s) ". ";color:var(--violet)}
+.steps span,.plain p,dd{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.plain h3{margin:0 0 6px;font-size:1.1rem}
+.plain p{margin:0 0 14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin:0}
+dt{font-weight:650}dd{margin:0}
+.rules{margin-top:72px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:32px}
+.rules ul{margin:0;padding-left:20px}
+.rules li{margin:8px 0}
+footer{color:var(--muted);font-size:.92rem;padding:48px 0 56px}
+@media(max-width:760px){.steps,.two{grid-template-columns:1fr}h1{margin-top:22px}section{padding-top:56px}.button{width:100%}.rules{padding:24px 20px;margin-top:56px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="icon.svg" alt=""><strong>Ezano Face Studio</strong><a href="#setup">Setup help</a></header>
+<main>
+<h1>Swap your face live on camera</h1>
+<p class="lead">Add a photo, click it, and your webcam picture becomes that face while you talk and move. It's free, and your video never leaves your computer.</p>
+<div class="get" id="download">
+<a class="button" href="https://github.com/kingezano123/ezanofacestudio/releases/latest/download/EzanoFaceStudio-Setup.exe">Download for Windows<small>Windows 10 and 11 · 99 MB</small></a>
+<span class="button wait">Mac version coming soon<small>Apple silicon, M1 or newer</small></span>
+</div>
+<figure><img class="shot" src="app.webp" width="1680" height="1023" alt="The app: live video on the left, and a grid of saved people on the right with one selected."><figcaption>Shown with drawn faces.</figcaption></figure>
+
+<section><h2>How it works</h2>
+<ol class="steps">
+<li><b>Add photos</b><span>Drop in one clear, front-facing photo per person.</span></li>
+<li><b>Click a face</b><span>The swap starts right away and follows your movement and expressions.</span></li>
+<li><b>Go live</b><span>Pick “Face Studio Camera” in Discord, Zoom, OBS or any app that uses a webcam.</span></li>
+</ol></section>
+
+<section id="setup"><h2>Setting it up</h2>
+<div class="two plain">
+<div><h3>If Windows shows a blue warning</h3><p>The app isn't signed with a paid certificate yet, so Windows may say it doesn't recognize it. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>.</p></div>
+<div><h3>The first launch takes longer</h3><p>The app downloads its face models once, about 843 MB, from InsightFace, who made them. After that it works without internet.</p></div>
+</div></section>
+
+<section><h2>What you need</h2>
+<dl>
+<dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
+<dt>Graphics card</dt><dd>Strongly recommended. Without one the video will be slow.</dd>
+<dt>Free space</dt><dd>About 2.5 GB</dd>
+<dt>Camera</dt><dd>Any webcam. 720p or better looks best.</dd>
+</dl></section>
+
+<section class="rules"><h2>Before you use it</h2>
+<ul>
+<li>Only use faces of people who agreed to it.</li>
+<li>Don't use it to trick, harass or harm anyone, or for sexual content.</li>
+<li>Tell people when a video isn't real.</li>
+<li>The InsightFace face models are for non-commercial research use only, so don't use the app for paid work.</li>
+</ul></section>
+</main>
+<footer>Ezano Face Studio is free. Full license details come with the app.</footer>
+</div>
+</body>
+</html>
